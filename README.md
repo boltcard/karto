@@ -9,8 +9,7 @@ Two phone apps and the server they run, for Bolt Cards (NTAG 424 DNA cards that 
   holds the Lightning channel.
 
 Both apps are built from one Expo (React Native) project, for Android and iPhone. There is no central service: the
-recovery phrase, the money and the cards' keys stay on the person's phone and server. Server orders carry the
-project's LNVPS referral code (`LNVPS_REF_CODE` in `app/src/lnvps/client.ts`); a fork can change or remove it.
+recovery phrase, the money and the cards' keys stay on the person's phone and server.
 
 `card-app` was the project's working name. It stays where renaming would break existing servers: the server's
 install folder (`~/card-app`) and its Docker project. The apps are published by White Wolf Technology
