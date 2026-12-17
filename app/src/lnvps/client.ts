@@ -9,11 +9,6 @@ export const LNVPS_API = 'https://api.lnvps.net';
 const GiB = 1024 ** 3;
 export const VM_SPEC = { cpu: 1, memory: 1 * GiB, disk: 10 * GiB, disk_type: 'ssd', disk_interface: 'pcie' } as const;
 
-// The project's LNVPS referral code, sent with every order (CustomVmOrder.ref_code in LNVPS's
-// API_DOCUMENTATION.md; its provisioner records it on the VM unless it is the ordering account's own).
-// The website's form of it: https://lnvps.net/?ref=pZl3J4BV
-export const LNVPS_REF_CODE = 'pZl3J4BV';
-
 export type TaxInfo = { company_id: number; company_name: string; rate: number; country_code?: string; treatment: string };
 export type Account = {
   email?: string;
@@ -202,7 +197,7 @@ export class LnvpsClient {
 
   orderVm(templateId: number, imageId: number, sshKeyId: number): Promise<Vm> {
     return this.api('POST', '/api/v1/vm/custom-template', {
-      body: { pricing_id: templateId, ...VM_SPEC, image_id: imageId, ssh_key_id: sshKeyId, ref_code: LNVPS_REF_CODE },
+      body: { pricing_id: templateId, ...VM_SPEC, image_id: imageId, ssh_key_id: sshKeyId },
     });
   }
 

@@ -59,13 +59,15 @@ describe('LnvpsClient', () => {
     expect(await client.vmInvoice(vm.id, 6863)).toBe(fakeInvoice(6_863_000n));
   });
 
-  // The project's LNVPS referral code goes with every order (LNVPS's CustomVmOrder.ref_code).
-  it('orders a VM with the project\'s referral code', async () => {
+  // An order carries no referral code (LNVPS's CustomVmOrder.ref_code): nobody earns from a server ordered here.
+  it('orders a VM without a referral code', async () => {
     const { fake, client } = setup();
     const key = await client.addSshKey('card-app', vectors.phrase.sshAuthorizedKey);
     await client.orderVm(7, 6, key.id);
     const order = fake.http.requests.find((r) => r.method === 'POST' && r.url.endsWith('/api/v1/vm/custom-template'));
-    expect(JSON.parse(order!.body!)).toMatchObject({ pricing_id: 7, image_id: 6, ssh_key_id: key.id, ref_code: 'pZl3J4BV' });
+    const body = JSON.parse(order!.body!);
+    expect(body).toMatchObject({ pricing_id: 7, image_id: 6, ssh_key_id: key.id });
+    expect(body).not.toHaveProperty('ref_code');
   });
 
   // LNVPS's own invoice (what its website pays), not the VM's Lightning address: one billing period.
